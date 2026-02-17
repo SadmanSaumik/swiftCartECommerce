@@ -78,7 +78,7 @@ const displayProducts = (products) => {
               </h3>
               <p class="text-2xl font-bold text-gray-900 mb-4">$109.95</p>
               <div class="flex gap-3">
-                <button
+                <button onclick="loadProductDetails(${product.id})"
                   class="btn btn-outline flex-1 flex items-center justify-center gap-2"
                 >
                   <i class="far fa-eye"></i>
@@ -96,6 +96,55 @@ const displayProducts = (products) => {
     `;
     productContainer.appendChild(productDiv);
   });
+};
+
+const loadProductDetails = (id) => {
+  const url = `https://fakestoreapi.com/products/${id}`;
+
+  fetch(url)
+    .then((res) => res.json())
+    .then((data) => displayProductDetails(data));
+};
+
+const displayProductDetails = (product) => {
+  const detailsContainer = document.getElementById("details-container");
+
+  detailsContainer.innerHTML = `
+  
+    <div class="flex flex-col items-center gap-4">
+
+      <img src="${product.image}" class="h-48 object-contain">
+
+      <h2 class="text-xl font-bold text-center">
+        ${product.title}
+      </h2>
+
+      <p class="text-gray-600 text-center">
+        ${product.description}
+      </p>
+
+      <div class="flex items-center gap-4">
+
+        <span class="text-2xl font-bold text-primary">
+          $${product.price}
+        </span>
+
+        <div class="flex items-center gap-1">
+          ⭐ ${product.rating.rate}
+          <span class="text-gray-500">
+            (${product.rating.count})
+          </span>
+        </div>
+
+      </div>
+
+      <button class="btn btn-primary w-full">
+        Add to Cart
+      </button>
+
+    </div>
+  `;
+  document.getElementById("my_modal_5").showModal();
 };
 
 // {
